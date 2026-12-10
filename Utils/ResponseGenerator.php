@@ -6,6 +6,7 @@ namespace Yireo\CorsHack\Utils;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\Response\HttpInterface as HttpResponse;
+use Magento\Store\Model\ScopeInterface;
 
 /**
  * Class ResponseGenerator
@@ -54,7 +55,7 @@ class ResponseGenerator
     {
         $domains = [];
 
-        $storedOrigins = (string)$this->scopeConfig->getValue('corshack/settings/origin');
+        $storedOrigins = (string)$this->scopeConfig->getValue('corshack/settings/origin', ScopeInterface::SCOPE_STORE);
         $storedOrigins = explode(',', $storedOrigins);
         foreach ($storedOrigins as $storedOrigin) {
             $storedOrigin = trim($storedOrigin);

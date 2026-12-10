@@ -16,6 +16,7 @@ use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\ObjectManager;
 use Magento\Framework\App\ResponseInterface;
 use Magento\GraphQl\Controller\GraphQl;
+use Magento\Store\Model\ScopeInterface;
 use Magento\TestFramework\TestCase\AbstractController as ControllerTestCase;
 use Yireo\IntegrationTestHelper\Test\Integration\Traits\AssertModuleIsEnabled;
 
@@ -31,6 +32,7 @@ class CheckResponseTest extends ControllerTestCase
      * Test whether any response contains proper headers
      *
      * @magentoConfigFixture default/corshack/settings/origin *
+     * @magentoConfigFixture current_store corshack/settings/origin *
      * @magentoAppArea graphql
      * @magentoDbIsolation disabled
      */
@@ -53,6 +55,7 @@ class CheckResponseTest extends ControllerTestCase
      * Test whether any response contains proper headers
      *
      * @magentoConfigFixture default/corshack/settings/origin *
+     * @magentoConfigFixture current_store corshack/settings/origin *
      * @magentoAppArea graphql
      * @magentoDbIsolation disabled
      * @magentoCache full_page enabled
@@ -105,7 +108,7 @@ class CheckResponseTest extends ControllerTestCase
     {
         /** @var ScopeConfigInterface $scopeConfig */
         $scopeConfig = ObjectManager::getInstance()->get(ScopeConfigInterface::class);
-        $this->assertSame($expected, $scopeConfig->getValue('corshack/settings/origin'));
+        $this->assertSame($expected, $scopeConfig->getValue('corshack/settings/origin', ScopeInterface::SCOPE_STORE));
     }
 
     /**
